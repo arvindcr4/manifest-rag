@@ -10,4 +10,5 @@ build/
 .coverage
 htmlcov/
 data/index/
+demo/.demo-index/
 .DS_Store
