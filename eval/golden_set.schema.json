@@ -13,6 +13,7 @@
     "expected_answer",
     "authoritative_source",
     "relevant_doc_ids",
+    "evidence",
     "tags"
   ],
   "properties": {
@@ -44,7 +45,11 @@
     "relevant_doc_ids": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Corpus document ids that count as retrieval hits; populated when a corpus snapshot is frozen (empty in the seed)."
+      "description": "Corpus document ids that count as retrieval hits, pinned to the frozen corpus snapshot (data/corpus/sources.json)."
+    },
+    "evidence": {
+      "type": ["string", "null"],
+      "description": "Verbatim supporting span from the text of one of relevant_doc_ids (whitespace-normalised); verified against the corpus by tests. Null for traps."
     },
     "tags": {
       "type": "array",
@@ -65,7 +70,9 @@
         "properties": {
           "expected_behavior": { "const": "answer" },
           "expected_answer": { "type": "string", "minLength": 20 },
-          "authoritative_source": { "type": "string", "minLength": 5 }
+          "authoritative_source": { "type": "string", "minLength": 5 },
+          "relevant_doc_ids": { "minItems": 1 },
+          "evidence": { "type": "string", "minLength": 20 }
         }
       }
     },
@@ -77,7 +84,9 @@
         "properties": {
           "expected_behavior": { "const": "refuse" },
           "expected_answer": { "const": null },
-          "authoritative_source": { "const": null }
+          "authoritative_source": { "const": null },
+          "relevant_doc_ids": { "maxItems": 0 },
+          "evidence": { "const": null }
         }
       }
     }

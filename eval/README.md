@@ -1,13 +1,15 @@
 # Evaluation
 
 The harness is the point of this repository. Every pipeline claim in the top-level
-README must come out of `harness.py` over a frozen corpus snapshot — no number is
-ever hand-written.
+README must come out of `harness.py` over the frozen corpus snapshot — no number is
+ever hand-written (`--write-readme` splices harness output between the README's
+ablation markers).
 
 ## Golden set
 
 - `golden_set.schema.json` — JSON Schema (draft 2020-12) for one example per JSONL line.
-- `golden_set.seed.jsonl` — 10 committed seed examples (8 answerable, 2 no-answer traps).
+- `golden_set.v1.jsonl` — 27 examples (25 answerable, 2 no-answer traps), pinned to
+  corpus snapshot `corpus-2026-07-19` (`data/corpus/sources.json`).
 
 | Field | Meaning |
 |---|---|
@@ -16,16 +18,28 @@ ever hand-written.
 | `expected_behavior` | `answer` or `refuse` |
 | `expected_answer` | Reference answer, written from the instrument text; `null` for traps |
 | `authoritative_source` | Act section / notification / circular grounding the label |
-| `relevant_doc_ids` | Corpus doc ids that count as retrieval hits; filled when a corpus snapshot is frozen (empty in the seed) |
-| `notes` | Labeling caveats — e.g. amendment-chain warnings, trap rationale |
+| `relevant_doc_ids` | Corpus doc ids (per-section for Acts) that count as retrieval hits |
+| `evidence` | Verbatim supporting span from one of `relevant_doc_ids`; **verified against the corpus text by `test_golden_set.py`** (whitespace-normalised comparison) |
+| `notes` | Labeling caveats — amendment-chain warnings, extraction quirks, trap rationale |
 
 **Labeling protocol (source-first).** Read the instrument, write the label, then
 author the question — never the reverse. Every answerable label carries its
-`authoritative_source`. Target: **150 questions** with ~15% no-answer traps of
-three kinds: false premise ("which circular abolished X" when none did),
-future/rate-dependent information, and out-of-corpus questions. Seed labels are
-single-labeler; the 150-question set gets a spot-check review pass before any
-ablation row is published.
+`authoritative_source` and an `evidence` quote; a question without corpus evidence
+cannot be committed (the test suite rejects it). Traps come in three kinds: false
+premise, future/rate-dependent information, and out-of-corpus questions. Current
+set is single-labeler; the path to 150 questions includes a spot-check review pass.
+
+## Retrieval metrics (measured)
+
+`recall@5`, `MRR` and `hit@5` are **doc-level**: the chunk ranking collapses to a
+doc ranking (first chunk occurrence keeps the rank) and is scored against
+`relevant_doc_ids`. Computed only for examples with a non-empty label — traps sit
+out (an empty relevant set is a refusal-contract case, not a zero). Latency is
+per-query retrieval wall time with models pre-loaded and a per-arm warm-up, i.e.
+steady-state serving latency, not cold start.
+
+Raw runs are committed under [`results/`](results/): `ablation-<date>.json`
+(per-question detail, config, hardware) and `results.md` (rendered table).
 
 ## Refusal-aware scoring
 
@@ -46,17 +60,17 @@ systems that always answer.
 3. The ablation report shows both tables side by side, so a stage that boosts
    faithfulness by over-refusing is exposed by its false-refusal count.
 
-## Retrieval metrics
-
-`recall@5` and `MRR` over `relevant_doc_ids`, computed only for examples with a
-non-empty label (an empty relevant set is a labeling gap, not a zero score).
+Both generation metrics await the grounded-generation arm and stay
+`NotImplementedError` until then.
 
 ## Running
 
 ```bash
-python eval/harness.py --table-only   # table schema with placeholder cells
+python eval/harness.py --table-only        # table schema with placeholder cells
+python eval/harness.py --run               # run the three retrieval arms, persist results/
+python eval/harness.py --run --write-readme  # ...and update the README table
+python eval/harness.py --run --rebuild-index # force re-chunk + re-embed first
 ```
 
-A full run requires the pipeline stages to be wired (`run_stage` currently raises
-`NotImplementedError` by design — see docs/DECISIONS.md D-005: the eval set exists
-before the pipeline).
+The corrective-agent arm is not run (grader/rewriter pending — D-004/D-005); its
+row renders as pending rather than borrowing another arm's numbers.

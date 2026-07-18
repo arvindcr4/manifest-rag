@@ -9,6 +9,5 @@ build/
 .pytest_cache/
 .coverage
 htmlcov/
-data/
-eval/results/
+data/index/
 .DS_Store

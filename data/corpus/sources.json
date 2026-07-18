@@ -1,0 +1,115 @@
+{
+  "snapshot_id": "corpus-2026-07-19",
+  "fetched_on": "2026-07-19",
+  "notes": "Cleaned plain text extracted from the public PDFs listed below (LiteParse text layer; page markers stripped, whitespace normalised, wording untouched). CBEC/CBIC circular PDFs were retrieved through Internet Archive Wayback Machine snapshots of the original cbec.gov.in URLs because the pre-2019 CBEC archive paths no longer resolve on the current cbic.gov.in site. Acts are ingested at per-section granularity; circulars as whole instruments.",
+  "documents": [
+    {
+      "doc_id": "customs-act-1962",
+      "file": "customs-act-1962.txt",
+      "title": "The Customs Act, 1962 (52 of 1962)",
+      "doc_type": "act",
+      "granularity": "section",
+      "issued_on": "1962-12-13",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2475/1/aA1962-52.pdf",
+      "fetched_on": "2026-07-19",
+      "notes": "India Code consolidated text; includes Finance Act, 2021 amendments (e.g. s. 46(3) 'end of the day (including holidays)'). Appendix material (Statement of Objects and Reasons) present in file; the section splitter drops front matter and keeps ss. 1-161."
+    },
+    {
+      "doc_id": "customs-tariff-act-1975",
+      "file": "customs-tariff-act-1975.txt",
+      "title": "The Customs Tariff Act, 1975 (51 of 1975)",
+      "doc_type": "act",
+      "granularity": "section",
+      "issued_on": "1975-08-18",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/8774/1/a197551.pdf",
+      "fetched_on": "2026-07-19",
+      "notes": "Sections only (ss. 1-13, marked 'Last Updated: 08-05-2023' in the source). The First/Second Schedules (the tariff tables, ~700 mostly scanned pages) are excluded from this snapshot: tariff-heading questions are out of scope until the schedules get a reliable extraction path."
+    },
+    {
+      "doc_id": "circular-33-2016",
+      "file": "circular-33-2016.txt",
+      "title": "CBEC Circular No. 33/2016-Customs — AEO programme revised guidelines (ACP merged)",
+      "doc_type": "circular",
+      "granularity": "document",
+      "issued_on": "2016-07-22",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2016/circ33-2016cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20160805153323id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2016/circ33-2016cs.pdf",
+      "fetched_on": "2026-07-19"
+    },
+    {
+      "doc_id": "circular-52-2016",
+      "file": "circular-52-2016.txt",
+      "title": "CBEC Circular No. 52/2016-Customs — Deferred payment of Customs duty",
+      "doc_type": "circular",
+      "granularity": "document",
+      "issued_on": "2016-11-15",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2016/circ52-2016cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20161119012109id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2016/circ52-2016cs.pdf",
+      "fetched_on": "2026-07-19"
+    },
+    {
+      "doc_id": "circular-26-2017",
+      "file": "circular-26-2017.txt",
+      "title": "CBEC Circular No. 26/2017-Customs — Export procedure and sealing of containerized cargo (self-sealing)",
+      "doc_type": "circular",
+      "granularity": "document",
+      "issued_on": "2017-07-01",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ26-2017cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20180516212726id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ26-2017cs.pdf",
+      "fetched_on": "2026-07-19"
+    },
+    {
+      "doc_id": "circular-36-2017",
+      "file": "circular-36-2017.txt",
+      "title": "CBEC Circular No. 36/2017-Customs — Electronic sealing for containers under self-sealing procedure",
+      "doc_type": "circular",
+      "granularity": "document",
+      "issued_on": "2017-08-28",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ36-2017cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20180128044331id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ36-2017cs.pdf",
+      "fetched_on": "2026-07-19"
+    },
+    {
+      "doc_id": "circular-46-2017",
+      "file": "circular-46-2017.txt",
+      "title": "CBEC Circular No. 46/2017-Customs — Applicability of IGST/GST on goods transferred or sold while deposited in a customs bonded warehouse",
+      "doc_type": "circular",
+      "granularity": "document",
+      "issued_on": "2017-11-24",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ46-2017cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20171215134147id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ46-2017cs.pdf",
+      "fetched_on": "2026-07-19"
+    },
+    {
+      "doc_id": "circular-05-2018",
+      "file": "circular-05-2018.txt",
+      "title": "CBEC Circular No. 05/2018-Customs — Refund of IGST on export: invoice mis-match cases, alternative mechanism with officer interface",
+      "doc_type": "circular",
+      "granularity": "document",
+      "issued_on": "2018-02-23",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2018/circ05-2018cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20180517010407id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2018/circ05-2018cs.pdf",
+      "fetched_on": "2026-07-19"
+    },
+    {
+      "doc_id": "circular-38-2016",
+      "file": null,
+      "status": "excluded",
+      "title": "CBEC Circular No. 38/2016-Customs",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2016/circ38-2016cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20180516233052id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2016/circ38-2016cs.pdf",
+      "fetched_on": "2026-07-19",
+      "notes": "Fetched but excluded: scanned PDF with no text layer; OCR output fell below the ingestion quality bar, so the file is quarantined rather than ingested (see ARCHITECTURE.md ingest rules). No golden-set question references it."
+    },
+    {
+      "doc_id": "circular-17-2017",
+      "file": null,
+      "status": "excluded",
+      "title": "CBEC Circular No. 17/2017-Customs — Departure manifests by airlines (per OCR header)",
+      "url": "https://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ17-2017cs.pdf",
+      "wayback_url": "http://web.archive.org/web/20171010135935id_/http://www.cbec.gov.in/resources//htdocs-cbec/customs/cs-circulars/cs-circulars-2017/circ17-2017cs.pdf",
+      "fetched_on": "2026-07-19",
+      "notes": "Fetched but excluded: scanned PDF; tesseract OCR produced visible corruption ('Madan/Sir', garbled dates), below the ingestion quality bar. No golden-set question references it."
+    }
+  ]
+}

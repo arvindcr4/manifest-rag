@@ -1,0 +1,1682 @@
+{
+  "run_date": "2026-07-19",
+  "corpus_snapshot": "corpus-2026-07-19",
+  "n_documents": 278,
+  "n_chunks": 390,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "retrieval_top_k": 20,
+  "rrf_k": 60,
+  "hardware": "Apple M4 Pro, 24 GB RAM (macOS); local models via sentence-transformers (CPU/MPS)",
+  "golden_set": {
+    "path": "golden_set.v1.jsonl",
+    "n_total": 27,
+    "n_answerable": 25,
+    "n_traps": 2
+  },
+  "stages": [
+    {
+      "stage": "dense-only (baseline)",
+      "recall_at_5": 1.0,
+      "mrr": 0.6659999999999999,
+      "hit_at_5": 1.0,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "p50_latency_ms": 7.751207995170262,
+      "p95_latency_ms": 9.865174800506793,
+      "n_scored": 25,
+      "per_question": [
+        {
+          "id": "gq-001",
+          "relevant_doc_ids": [
+            "customs-act-1962:s46"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s30",
+            "customs-act-1962:s48",
+            "customs-act-1962:s69",
+            "customs-act-1962:s30A",
+            "customs-act-1962:s46",
+            "customs-act-1962:s2",
+            "customs-act-1962:s56",
+            "customs-act-1962:s29",
+            "customs-act-1962:s84",
+            "customs-act-1962:s54"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.2,
+          "latency_ms": 4.14
+        },
+        {
+          "id": "gq-002",
+          "relevant_doc_ids": [
+            "customs-act-1962:s27"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s26",
+            "customs-act-1962:s27A",
+            "customs-act-1962:s27",
+            "customs-act-1962:s110AA",
+            "customs-act-1962:s131BA",
+            "customs-act-1962:s18",
+            "customs-act-1962:s74",
+            "customs-tariff-act-1975:s8A",
+            "customs-act-1962:s127B",
+            "customs-act-1962:s28BA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 4.03
+        },
+        {
+          "id": "gq-003",
+          "relevant_doc_ids": [
+            "customs-act-1962:s28"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s124",
+            "customs-act-1962:s28",
+            "customs-act-1962:s131A",
+            "customs-act-1962:s25",
+            "customs-act-1962:s129DD",
+            "customs-act-1962:s110AA",
+            "customs-act-1962:s153",
+            "customs-act-1962:s133",
+            "customs-act-1962:s136",
+            "customs-act-1962:s28DA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 3.79
+        },
+        {
+          "id": "gq-004",
+          "relevant_doc_ids": [
+            "customs-act-1962:s74"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s74",
+            "customs-act-1962:s113",
+            "customs-act-1962:s26",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s75",
+            "customs-act-1962:s25B",
+            "customs-act-1962:s23",
+            "customs-act-1962:s16",
+            "customs-tariff-act-1975:s8A",
+            "customs-act-1962:s156"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.22
+        },
+        {
+          "id": "gq-005",
+          "relevant_doc_ids": [
+            "customs-tariff-act-1975:s3"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-46-2017",
+            "customs-act-1962:s14",
+            "customs-tariff-act-1975:s3",
+            "circular-26-2017",
+            "circular-05-2018",
+            "customs-tariff-act-1975:s8A",
+            "customs-tariff-act-1975:s6",
+            "customs-act-1962:s75",
+            "customs-tariff-act-1975:s5",
+            "customs-act-1962:s20"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 7.92
+        },
+        {
+          "id": "gq-006",
+          "relevant_doc_ids": [
+            "customs-act-1962:s48"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s49",
+            "customs-act-1962:s23",
+            "customs-act-1962:s45",
+            "customs-act-1962:s73A",
+            "customs-act-1962:s48",
+            "customs-act-1962:s68",
+            "customs-act-1962:s85",
+            "customs-act-1962:s64",
+            "customs-act-1962:s47",
+            "customs-act-1962:s72"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.2,
+          "latency_ms": 8.16
+        },
+        {
+          "id": "gq-007",
+          "relevant_doc_ids": [
+            "circular-33-2016"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-33-2016"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.06
+        },
+        {
+          "id": "gq-008",
+          "relevant_doc_ids": [
+            "customs-act-1962:s149"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s46",
+            "customs-act-1962:s149",
+            "customs-act-1962:s47",
+            "customs-act-1962:s23",
+            "customs-act-1962:s15",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s45",
+            "customs-act-1962:s68",
+            "customs-tariff-act-1975:s8A",
+            "customs-act-1962:s27"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 7.75
+        },
+        {
+          "id": "gq-011",
+          "relevant_doc_ids": [
+            "customs-act-1962:s14"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s14",
+            "customs-act-1962:s83",
+            "customs-act-1962:s28C",
+            "customs-act-1962:s16",
+            "customs-act-1962:s15",
+            "customs-act-1962:s156",
+            "customs-tariff-act-1975:s4",
+            "customs-act-1962:s129D",
+            "customs-tariff-act-1975:s5"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 7.89
+        },
+        {
+          "id": "gq-012",
+          "relevant_doc_ids": [
+            "customs-act-1962:s17"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s129D",
+            "customs-act-1962:s17",
+            "customs-act-1962:s28M",
+            "customs-act-1962:s16",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s83",
+            "customs-act-1962:s143AA",
+            "customs-act-1962:s74",
+            "customs-act-1962:s40",
+            "customs-act-1962:s15"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 3.77
+        },
+        {
+          "id": "gq-013",
+          "relevant_doc_ids": [
+            "customs-act-1962:s18"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s18",
+            "customs-act-1962:s17",
+            "customs-act-1962:s74",
+            "customs-act-1962:s129D",
+            "customs-act-1962:s28M",
+            "customs-act-1962:s40",
+            "customs-act-1962:s28DA",
+            "customs-tariff-act-1975:s8A",
+            "customs-act-1962:s83",
+            "customs-act-1962:s16"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.79
+        },
+        {
+          "id": "gq-014",
+          "relevant_doc_ids": [
+            "customs-act-1962:s25"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s129D",
+            "customs-act-1962:s11N",
+            "customs-tariff-act-1975:s4",
+            "customs-act-1962:s25",
+            "customs-tariff-act-1975:s8A",
+            "customs-act-1962:s12",
+            "customs-act-1962:s156",
+            "customs-tariff-act-1975:s6",
+            "customs-act-1962:s66",
+            "customs-act-1962:s28B"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 9.42
+        },
+        {
+          "id": "gq-015",
+          "relevant_doc_ids": [
+            "customs-act-1962:s30"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s30",
+            "customs-act-1962:s41",
+            "customs-act-1962:s41A",
+            "customs-act-1962:s31",
+            "customs-act-1962:s97",
+            "customs-act-1962:s29",
+            "customs-act-1962:s42",
+            "customs-act-1962:s51",
+            "customs-act-1962:s124",
+            "customs-act-1962:s148"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.98
+        },
+        {
+          "id": "gq-016",
+          "relevant_doc_ids": [
+            "customs-act-1962:s61"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s49",
+            "customs-act-1962:s72",
+            "customs-act-1962:s61",
+            "customs-act-1962:s73A",
+            "customs-act-1962:s85",
+            "customs-act-1962:s64",
+            "customs-act-1962:s71",
+            "customs-act-1962:s70",
+            "customs-act-1962:s58A",
+            "circular-46-2017"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 8.17
+        },
+        {
+          "id": "gq-017",
+          "relevant_doc_ids": [
+            "customs-act-1962:s68"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s49",
+            "customs-act-1962:s71",
+            "customs-act-1962:s73A",
+            "customs-act-1962:s68",
+            "customs-act-1962:s72",
+            "customs-act-1962:s60",
+            "customs-act-1962:s64",
+            "customs-act-1962:s70",
+            "customs-act-1962:s65",
+            "customs-act-1962:s85"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 8.28
+        },
+        {
+          "id": "gq-018",
+          "relevant_doc_ids": [
+            "customs-act-1962:s75"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s113",
+            "customs-act-1962:s74",
+            "customs-act-1962:s26",
+            "customs-act-1962:s75",
+            "customs-act-1962:s51",
+            "customs-act-1962:s23",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s16",
+            "customs-act-1962:s114",
+            "customs-tariff-act-1975:s9AA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 8.19
+        },
+        {
+          "id": "gq-019",
+          "relevant_doc_ids": [
+            "customs-act-1962:s110"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s150",
+            "customs-act-1962:s110",
+            "customs-act-1962:s23",
+            "customs-act-1962:s123",
+            "customs-act-1962:s45",
+            "customs-act-1962:s13",
+            "customs-act-1962:s28",
+            "customs-act-1962:s26",
+            "customs-act-1962:s106A",
+            "customs-act-1962:s74"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 8.32
+        },
+        {
+          "id": "gq-020",
+          "relevant_doc_ids": [
+            "customs-act-1962:s125"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s125",
+            "customs-act-1962:s110",
+            "customs-act-1962:s122",
+            "customs-act-1962:s129DD",
+            "customs-act-1962:s120",
+            "customs-act-1962:s45",
+            "customs-act-1962:s150",
+            "customs-act-1962:s28M",
+            "customs-act-1962:s23",
+            "customs-act-1962:s129A"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.97
+        },
+        {
+          "id": "gq-021",
+          "relevant_doc_ids": [
+            "customs-act-1962:s128"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s128",
+            "customs-act-1962:s128A",
+            "customs-act-1962:s131BA",
+            "customs-act-1962:s129A",
+            "customs-act-1962:s28KA",
+            "customs-act-1962:s131B",
+            "customs-act-1962:s28H",
+            "customs-act-1962:s129B",
+            "customs-act-1962:s129D",
+            "customs-act-1962:s129E"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.86
+        },
+        {
+          "id": "gq-022",
+          "relevant_doc_ids": [
+            "customs-tariff-act-1975:s9A"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-tariff-act-1975:s9A",
+            "customs-tariff-act-1975:s9AA",
+            "customs-tariff-act-1975:s9B",
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s40",
+            "customs-act-1962:s70",
+            "customs-act-1962:s113",
+            "customs-act-1962:s71",
+            "customs-act-1962:s79",
+            "customs-act-1962:s16"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.83
+        },
+        {
+          "id": "gq-023",
+          "relevant_doc_ids": [
+            "circular-52-2016"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-52-2016",
+            "customs-act-1962:s51",
+            "circular-33-2016",
+            "customs-act-1962:s74",
+            "customs-act-1962:s28M",
+            "circular-26-2017",
+            "customs-act-1962:s75",
+            "customs-act-1962:s28E",
+            "customs-act-1962:s156",
+            "customs-act-1962:s143AA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.98
+        },
+        {
+          "id": "gq-024",
+          "relevant_doc_ids": [
+            "circular-26-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-26-2017",
+            "circular-36-2017",
+            "circular-33-2016",
+            "customs-act-1962:s74",
+            "customs-act-1962:s149",
+            "circular-46-2017",
+            "customs-act-1962:s39",
+            "customs-act-1962:s40",
+            "customs-act-1962:s28M"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.82
+        },
+        {
+          "id": "gq-025",
+          "relevant_doc_ids": [
+            "circular-36-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-36-2017",
+            "circular-26-2017",
+            "circular-33-2016",
+            "customs-act-1962:s39",
+            "customs-act-1962:s50"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.69
+        },
+        {
+          "id": "gq-026",
+          "relevant_doc_ids": [
+            "circular-46-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-46-2017",
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s59",
+            "customs-act-1962:s72",
+            "customs-act-1962:s85",
+            "customs-act-1962:s49",
+            "customs-act-1962:s73",
+            "customs-act-1962:s68",
+            "customs-act-1962:s15",
+            "customs-act-1962:s64"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.64
+        },
+        {
+          "id": "gq-027",
+          "relevant_doc_ids": [
+            "circular-05-2018"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-05-2018",
+            "circular-26-2017",
+            "circular-33-2016",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s113",
+            "customs-act-1962:s26",
+            "customs-act-1962:s28",
+            "customs-act-1962:s74",
+            "customs-act-1962:s27",
+            "customs-act-1962:s110AA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 3.66
+        }
+      ]
+    },
+    {
+      "stage": "+ BM25 / RRF fusion",
+      "recall_at_5": 1.0,
+      "mrr": 0.8733333333333333,
+      "hit_at_5": 1.0,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "p50_latency_ms": 4.417541997099761,
+      "p95_latency_ms": 5.2151956006127875,
+      "n_scored": 25,
+      "per_question": [
+        {
+          "id": "gq-001",
+          "relevant_doc_ids": [
+            "customs-act-1962:s46"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s30",
+            "customs-act-1962:s2",
+            "customs-act-1962:s46",
+            "customs-act-1962:s41",
+            "customs-act-1962:s54",
+            "customs-act-1962:s29",
+            "customs-act-1962:s115",
+            "customs-act-1962:s48",
+            "customs-act-1962:s50",
+            "customs-act-1962:s69"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 5.24
+        },
+        {
+          "id": "gq-002",
+          "relevant_doc_ids": [
+            "customs-act-1962:s27"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s27",
+            "customs-act-1962:s27A",
+            "circular-26-2017",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s26",
+            "circular-33-2016",
+            "customs-act-1962:s130A",
+            "customs-act-1962:s110AA",
+            "customs-act-1962:s130",
+            "customs-act-1962:s131BA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.57
+        },
+        {
+          "id": "gq-003",
+          "relevant_doc_ids": [
+            "customs-act-1962:s28"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s28",
+            "customs-act-1962:s129DD",
+            "customs-act-1962:s131A",
+            "customs-act-1962:s124",
+            "customs-act-1962:s28A",
+            "customs-act-1962:s114A",
+            "customs-act-1962:s25",
+            "customs-act-1962:s28AAA",
+            "customs-act-1962:s129DA",
+            "customs-act-1962:s110AA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.73
+        },
+        {
+          "id": "gq-004",
+          "relevant_doc_ids": [
+            "customs-act-1962:s74"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s74",
+            "customs-act-1962:s25B",
+            "customs-act-1962:s26",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s156",
+            "customs-act-1962:s20",
+            "customs-act-1962:s27",
+            "circular-33-2016",
+            "customs-act-1962:s113",
+            "customs-act-1962:s18"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.15
+        },
+        {
+          "id": "gq-005",
+          "relevant_doc_ids": [
+            "customs-tariff-act-1975:s3"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-46-2017",
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s14",
+            "circular-05-2018",
+            "customs-act-1962:s28A",
+            "circular-26-2017",
+            "customs-act-1962:s160",
+            "customs-tariff-act-1975:s8A",
+            "customs-tariff-act-1975:s6",
+            "customs-act-1962:s28"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 4.53
+        },
+        {
+          "id": "gq-006",
+          "relevant_doc_ids": [
+            "customs-act-1962:s48"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s48",
+            "customs-act-1962:s49",
+            "customs-act-1962:s45",
+            "customs-act-1962:s68",
+            "customs-act-1962:s73A",
+            "customs-act-1962:s23",
+            "customs-act-1962:s72",
+            "customs-act-1962:s71",
+            "customs-act-1962:s15",
+            "customs-act-1962:s61"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.42
+        },
+        {
+          "id": "gq-007",
+          "relevant_doc_ids": [
+            "circular-33-2016"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-33-2016",
+            "circular-52-2016"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.42
+        },
+        {
+          "id": "gq-008",
+          "relevant_doc_ids": [
+            "customs-act-1962:s149"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s46",
+            "customs-act-1962:s149",
+            "customs-act-1962:s15",
+            "customs-act-1962:s68",
+            "customs-act-1962:s27",
+            "customs-act-1962:s50",
+            "customs-act-1962:s2",
+            "circular-46-2017",
+            "customs-act-1962:s47",
+            "customs-act-1962:s23"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 4.33
+        },
+        {
+          "id": "gq-011",
+          "relevant_doc_ids": [
+            "customs-act-1962:s14"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s14",
+            "customs-act-1962:s2",
+            "circular-46-2017",
+            "customs-act-1962:s83",
+            "circular-33-2016",
+            "customs-act-1962:s28C",
+            "customs-act-1962:s16",
+            "customs-tariff-act-1975:s9A",
+            "customs-act-1962:s15"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 4.39
+        },
+        {
+          "id": "gq-012",
+          "relevant_doc_ids": [
+            "customs-act-1962:s17"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s143AA",
+            "customs-act-1962:s17",
+            "customs-act-1962:s16",
+            "customs-act-1962:s113",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s74",
+            "customs-act-1962:s129D",
+            "customs-act-1962:s55",
+            "customs-act-1962:s28M",
+            "customs-act-1962:s49"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 4.41
+        },
+        {
+          "id": "gq-013",
+          "relevant_doc_ids": [
+            "customs-act-1962:s18"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s18",
+            "customs-act-1962:s74",
+            "customs-act-1962:s28DA",
+            "customs-act-1962:s17",
+            "customs-act-1962:s85",
+            "circular-33-2016",
+            "customs-act-1962:s129D",
+            "customs-act-1962:s28M",
+            "customs-act-1962:s40",
+            "customs-act-1962:s59"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.26
+        },
+        {
+          "id": "gq-014",
+          "relevant_doc_ids": [
+            "customs-act-1962:s25"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s11N",
+            "customs-act-1962:s25",
+            "customs-act-1962:s28B",
+            "customs-act-1962:s28A",
+            "customs-act-1962:s66",
+            "circular-33-2016",
+            "customs-act-1962:s129D",
+            "customs-tariff-act-1975:s4",
+            "customs-act-1962:s98A",
+            "customs-tariff-act-1975:s8A"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 4.24
+        },
+        {
+          "id": "gq-015",
+          "relevant_doc_ids": [
+            "customs-act-1962:s30"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s30",
+            "customs-act-1962:s41",
+            "customs-act-1962:s41A",
+            "customs-act-1962:s29",
+            "customs-act-1962:s31",
+            "customs-act-1962:s30A",
+            "customs-act-1962:s42",
+            "customs-act-1962:s97",
+            "customs-act-1962:s115",
+            "customs-act-1962:s46"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.45
+        },
+        {
+          "id": "gq-016",
+          "relevant_doc_ids": [
+            "customs-act-1962:s61"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s61",
+            "customs-act-1962:s72",
+            "customs-act-1962:s73A",
+            "circular-46-2017",
+            "customs-act-1962:s49",
+            "customs-act-1962:s68",
+            "customs-act-1962:s65",
+            "customs-act-1962:s85",
+            "customs-act-1962:s64",
+            "customs-act-1962:s71"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.48
+        },
+        {
+          "id": "gq-017",
+          "relevant_doc_ids": [
+            "customs-act-1962:s68"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s68",
+            "customs-act-1962:s49",
+            "customs-act-1962:s73A",
+            "customs-act-1962:s65",
+            "customs-act-1962:s71",
+            "customs-act-1962:s72",
+            "customs-act-1962:s61",
+            "customs-act-1962:s67",
+            "customs-act-1962:s45",
+            "customs-tariff-act-1975:s3"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.19
+        },
+        {
+          "id": "gq-018",
+          "relevant_doc_ids": [
+            "customs-act-1962:s75"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s75",
+            "customs-act-1962:s113",
+            "customs-act-1962:s74",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s23",
+            "customs-act-1962:s150",
+            "customs-act-1962:s26",
+            "customs-act-1962:s51",
+            "customs-act-1962:s69",
+            "customs-act-1962:s121"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.31
+        },
+        {
+          "id": "gq-019",
+          "relevant_doc_ids": [
+            "customs-act-1962:s110"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s110",
+            "customs-act-1962:s123",
+            "customs-act-1962:s150",
+            "customs-act-1962:s125",
+            "customs-act-1962:s124",
+            "customs-act-1962:s23",
+            "customs-act-1962:s28AAA",
+            "circular-33-2016",
+            "customs-act-1962:s45",
+            "customs-act-1962:s110A"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.51
+        },
+        {
+          "id": "gq-020",
+          "relevant_doc_ids": [
+            "customs-act-1962:s125"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s125",
+            "customs-act-1962:s150",
+            "customs-act-1962:s110",
+            "customs-act-1962:s129A",
+            "customs-act-1962:s129C",
+            "customs-act-1962:s126",
+            "circular-33-2016",
+            "customs-act-1962:s122",
+            "customs-act-1962:s129DD",
+            "customs-act-1962:s131B"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.5
+        },
+        {
+          "id": "gq-021",
+          "relevant_doc_ids": [
+            "customs-act-1962:s128"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s128",
+            "customs-act-1962:s128A",
+            "customs-act-1962:s131BA",
+            "customs-act-1962:s130",
+            "customs-act-1962:s129E",
+            "customs-act-1962:s129A",
+            "customs-act-1962:s129B",
+            "customs-act-1962:s28KA",
+            "customs-tariff-act-1975:s9C",
+            "customs-act-1962:s131B"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.31
+        },
+        {
+          "id": "gq-022",
+          "relevant_doc_ids": [
+            "customs-tariff-act-1975:s9A"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-tariff-act-1975:s9A",
+            "customs-tariff-act-1975:s9AA",
+            "customs-tariff-act-1975:s9B",
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s79",
+            "customs-act-1962:s40",
+            "customs-act-1962:s70",
+            "customs-act-1962:s113",
+            "customs-act-1962:s71",
+            "customs-tariff-act-1975:s8A"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.3
+        },
+        {
+          "id": "gq-023",
+          "relevant_doc_ids": [
+            "circular-52-2016"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-52-2016",
+            "customs-act-1962:s51",
+            "customs-act-1962:s74",
+            "customs-act-1962:s156",
+            "circular-33-2016",
+            "customs-act-1962:s47",
+            "customs-act-1962:s61",
+            "customs-act-1962:s28M",
+            "circular-26-2017",
+            "circular-46-2017"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.41
+        },
+        {
+          "id": "gq-024",
+          "relevant_doc_ids": [
+            "circular-26-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-26-2017",
+            "circular-36-2017",
+            "circular-33-2016",
+            "customs-act-1962:s99A",
+            "customs-act-1962:s74",
+            "customs-act-1962:s149",
+            "customs-act-1962:s33",
+            "circular-46-2017",
+            "circular-05-2018",
+            "customs-act-1962:s39"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.53
+        },
+        {
+          "id": "gq-025",
+          "relevant_doc_ids": [
+            "circular-36-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-36-2017",
+            "circular-26-2017",
+            "circular-33-2016",
+            "customs-act-1962:s157",
+            "customs-act-1962:s39",
+            "customs-act-1962:s61",
+            "circular-05-2018",
+            "customs-act-1962:s50",
+            "customs-act-1962:s51",
+            "customs-act-1962:s135AA"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.2
+        },
+        {
+          "id": "gq-026",
+          "relevant_doc_ids": [
+            "circular-46-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-46-2017",
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s49",
+            "customs-act-1962:s72",
+            "customs-act-1962:s59",
+            "customs-act-1962:s70",
+            "customs-act-1962:s14",
+            "customs-act-1962:s68",
+            "customs-act-1962:s143",
+            "customs-act-1962:s85"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.47
+        },
+        {
+          "id": "gq-027",
+          "relevant_doc_ids": [
+            "circular-05-2018"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-05-2018",
+            "circular-26-2017",
+            "customs-act-1962:s50",
+            "customs-act-1962:s26",
+            "circular-33-2016",
+            "customs-tariff-act-1975:s6",
+            "circular-46-2017",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s113",
+            "customs-act-1962:s17"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.4
+        }
+      ]
+    },
+    {
+      "stage": "+ cross-encoder rerank",
+      "recall_at_5": 1.0,
+      "mrr": 0.8833333333333333,
+      "hit_at_5": 1.0,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "p50_latency_ms": 88.20283300156007,
+      "p95_latency_ms": 91.13926630088827,
+      "n_scored": 25,
+      "per_question": [
+        {
+          "id": "gq-001",
+          "relevant_doc_ids": [
+            "customs-act-1962:s46"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s46",
+            "customs-act-1962:s29",
+            "customs-act-1962:s30",
+            "customs-act-1962:s48",
+            "customs-act-1962:s50",
+            "customs-act-1962:s54",
+            "customs-act-1962:s31",
+            "customs-act-1962:s2",
+            "customs-act-1962:s30A",
+            "customs-act-1962:s14"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 86.61
+        },
+        {
+          "id": "gq-002",
+          "relevant_doc_ids": [
+            "customs-act-1962:s27"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s27",
+            "customs-act-1962:s27A",
+            "customs-act-1962:s26",
+            "customs-act-1962:s26A",
+            "circular-26-2017",
+            "customs-act-1962:s130A",
+            "customs-act-1962:s131BA",
+            "customs-act-1962:s127B",
+            "customs-act-1962:s18",
+            "customs-tariff-act-1975:s8A"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 89.74
+        },
+        {
+          "id": "gq-003",
+          "relevant_doc_ids": [
+            "customs-act-1962:s28"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s28",
+            "customs-act-1962:s114A",
+            "customs-act-1962:s28A",
+            "customs-act-1962:s124",
+            "customs-act-1962:s129DD",
+            "customs-act-1962:s110AA",
+            "customs-act-1962:s131A",
+            "customs-act-1962:s129DA",
+            "customs-act-1962:s27",
+            "customs-act-1962:s25"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 89.83
+        },
+        {
+          "id": "gq-004",
+          "relevant_doc_ids": [
+            "customs-act-1962:s74"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s74",
+            "customs-act-1962:s26",
+            "customs-act-1962:s75",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s25B",
+            "customs-act-1962:s17",
+            "customs-act-1962:s27",
+            "customs-act-1962:s20",
+            "customs-act-1962:s18",
+            "customs-act-1962:s113"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 88.92
+        },
+        {
+          "id": "gq-005",
+          "relevant_doc_ids": [
+            "customs-tariff-act-1975:s3"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-46-2017",
+            "customs-tariff-act-1975:s3",
+            "circular-26-2017",
+            "circular-05-2018",
+            "customs-act-1962:s14",
+            "customs-tariff-act-1975:s8A",
+            "customs-act-1962:s28A",
+            "customs-act-1962:s75",
+            "customs-tariff-act-1975:s6",
+            "customs-act-1962:s160"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 89.48
+        },
+        {
+          "id": "gq-006",
+          "relevant_doc_ids": [
+            "customs-act-1962:s48"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s48",
+            "customs-act-1962:s49",
+            "customs-act-1962:s13",
+            "customs-act-1962:s45",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s68",
+            "customs-act-1962:s47",
+            "customs-act-1962:s58B",
+            "customs-act-1962:s23",
+            "customs-act-1962:s73A"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 87.93
+        },
+        {
+          "id": "gq-007",
+          "relevant_doc_ids": [
+            "circular-33-2016"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-33-2016",
+            "circular-52-2016"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 87.07
+        },
+        {
+          "id": "gq-008",
+          "relevant_doc_ids": [
+            "customs-act-1962:s149"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s47",
+            "customs-act-1962:s46",
+            "customs-act-1962:s149",
+            "customs-act-1962:s15",
+            "customs-act-1962:s59",
+            "customs-act-1962:s45",
+            "customs-act-1962:s17",
+            "customs-act-1962:s68",
+            "circular-46-2017",
+            "customs-act-1962:s50"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 87.36
+        },
+        {
+          "id": "gq-011",
+          "relevant_doc_ids": [
+            "customs-act-1962:s14"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-tariff-act-1975:s3",
+            "circular-46-2017",
+            "customs-act-1962:s83",
+            "customs-act-1962:s14",
+            "customs-act-1962:s15",
+            "customs-tariff-act-1975:s9A",
+            "customs-act-1962:s28C",
+            "customs-act-1962:s16",
+            "customs-act-1962:s156",
+            "customs-act-1962:s2"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 88.49
+        },
+        {
+          "id": "gq-012",
+          "relevant_doc_ids": [
+            "customs-act-1962:s17"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s17",
+            "customs-act-1962:s129D",
+            "customs-act-1962:s55",
+            "customs-act-1962:s83",
+            "customs-act-1962:s16",
+            "customs-act-1962:s74",
+            "customs-act-1962:s47",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s15",
+            "customs-act-1962:s75"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 86.73
+        },
+        {
+          "id": "gq-013",
+          "relevant_doc_ids": [
+            "customs-act-1962:s18"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s18",
+            "customs-act-1962:s17",
+            "customs-act-1962:s74",
+            "customs-act-1962:s85",
+            "circular-33-2016",
+            "customs-act-1962:s59",
+            "customs-act-1962:s28DA",
+            "customs-act-1962:s110A",
+            "customs-tariff-act-1975:s8A",
+            "customs-act-1962:s26A"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 87.37
+        },
+        {
+          "id": "gq-014",
+          "relevant_doc_ids": [
+            "customs-act-1962:s25"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s11N",
+            "customs-act-1962:s25",
+            "customs-act-1962:s98A",
+            "customs-act-1962:s66",
+            "customs-act-1962:s129D",
+            "customs-act-1962:s156",
+            "customs-act-1962:s28AAA",
+            "customs-tariff-act-1975:s6",
+            "customs-act-1962:s75",
+            "customs-act-1962:s28B"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 88.47
+        },
+        {
+          "id": "gq-015",
+          "relevant_doc_ids": [
+            "customs-act-1962:s30"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s30",
+            "customs-act-1962:s30A",
+            "customs-act-1962:s29",
+            "customs-act-1962:s41",
+            "customs-act-1962:s31",
+            "customs-act-1962:s41A",
+            "customs-act-1962:s42",
+            "customs-act-1962:s115",
+            "customs-act-1962:s157",
+            "customs-act-1962:s97"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 90.77
+        },
+        {
+          "id": "gq-016",
+          "relevant_doc_ids": [
+            "customs-act-1962:s61"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s61",
+            "customs-act-1962:s49",
+            "customs-act-1962:s58B",
+            "customs-act-1962:s73A",
+            "customs-act-1962:s65",
+            "customs-act-1962:s71",
+            "customs-act-1962:s68",
+            "customs-act-1962:s85",
+            "customs-act-1962:s72",
+            "circular-46-2017"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 87.75
+        },
+        {
+          "id": "gq-017",
+          "relevant_doc_ids": [
+            "customs-act-1962:s68"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s68",
+            "customs-act-1962:s73A",
+            "customs-act-1962:s65",
+            "customs-act-1962:s71",
+            "customs-act-1962:s49",
+            "customs-act-1962:s58B",
+            "customs-act-1962:s48",
+            "customs-act-1962:s67",
+            "customs-act-1962:s23",
+            "customs-tariff-act-1975:s3"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 86.41
+        },
+        {
+          "id": "gq-018",
+          "relevant_doc_ids": [
+            "customs-act-1962:s75"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s74",
+            "customs-act-1962:s75",
+            "customs-act-1962:s26",
+            "customs-act-1962:s113",
+            "customs-act-1962:s114",
+            "customs-act-1962:s51",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s16",
+            "customs-act-1962:s69",
+            "customs-act-1962:s40"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 87.41
+        },
+        {
+          "id": "gq-019",
+          "relevant_doc_ids": [
+            "customs-act-1962:s110"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s110",
+            "customs-act-1962:s124",
+            "customs-act-1962:s28AAA",
+            "customs-act-1962:s150",
+            "customs-act-1962:s123",
+            "customs-act-1962:s110A",
+            "customs-act-1962:s26",
+            "customs-act-1962:s13",
+            "customs-act-1962:s127B",
+            "customs-act-1962:s45"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 85.75
+        },
+        {
+          "id": "gq-020",
+          "relevant_doc_ids": [
+            "customs-act-1962:s125"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s125",
+            "customs-act-1962:s110",
+            "customs-act-1962:s126",
+            "customs-act-1962:s110A",
+            "customs-act-1962:s150",
+            "customs-act-1962:s115",
+            "customs-act-1962:s129C",
+            "customs-act-1962:s120",
+            "customs-act-1962:s131B",
+            "customs-act-1962:s23"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 85.86
+        },
+        {
+          "id": "gq-021",
+          "relevant_doc_ids": [
+            "customs-act-1962:s128"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-act-1962:s128",
+            "customs-act-1962:s128A",
+            "customs-act-1962:s28KA",
+            "customs-act-1962:s130",
+            "customs-act-1962:s129A",
+            "customs-act-1962:s131BA",
+            "customs-act-1962:s129E",
+            "customs-tariff-act-1975:s9C",
+            "customs-act-1962:s129B",
+            "customs-act-1962:s129DD"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 87.93
+        },
+        {
+          "id": "gq-022",
+          "relevant_doc_ids": [
+            "customs-tariff-act-1975:s9A"
+          ],
+          "retrieved_doc_ids_top10": [
+            "customs-tariff-act-1975:s9A",
+            "customs-tariff-act-1975:s9AA",
+            "customs-tariff-act-1975:s9B",
+            "customs-tariff-act-1975:s3",
+            "customs-tariff-act-1975:s8A",
+            "customs-tariff-act-1975:s9C",
+            "customs-act-1962:s79",
+            "customs-act-1962:s70",
+            "customs-act-1962:s71",
+            "customs-act-1962:s113"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 88.87
+        },
+        {
+          "id": "gq-023",
+          "relevant_doc_ids": [
+            "circular-52-2016"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-52-2016",
+            "circular-33-2016",
+            "circular-46-2017",
+            "customs-act-1962:s74",
+            "customs-act-1962:s51",
+            "circular-26-2017",
+            "customs-act-1962:s47",
+            "customs-act-1962:s61",
+            "customs-act-1962:s75",
+            "customs-act-1962:s156"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 88.2
+        },
+        {
+          "id": "gq-024",
+          "relevant_doc_ids": [
+            "circular-26-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-26-2017",
+            "circular-36-2017",
+            "circular-33-2016",
+            "customs-act-1962:s33",
+            "customs-act-1962:s99A",
+            "customs-act-1962:s74",
+            "customs-act-1962:s149"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 90.36
+        },
+        {
+          "id": "gq-025",
+          "relevant_doc_ids": [
+            "circular-36-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-36-2017",
+            "circular-26-2017",
+            "circular-33-2016",
+            "customs-act-1962:s157",
+            "customs-act-1962:s39",
+            "customs-act-1962:s61"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 90.48
+        },
+        {
+          "id": "gq-026",
+          "relevant_doc_ids": [
+            "circular-46-2017"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-46-2017",
+            "customs-act-1962:s49",
+            "customs-tariff-act-1975:s3",
+            "customs-act-1962:s68",
+            "customs-act-1962:s61",
+            "customs-act-1962:s72",
+            "customs-act-1962:s70",
+            "customs-act-1962:s85",
+            "customs-act-1962:s59",
+            "customs-act-1962:s67"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 91.3
+        },
+        {
+          "id": "gq-027",
+          "relevant_doc_ids": [
+            "circular-05-2018"
+          ],
+          "retrieved_doc_ids_top10": [
+            "circular-05-2018",
+            "circular-26-2017",
+            "customs-act-1962:s50",
+            "circular-46-2017",
+            "circular-33-2016",
+            "customs-act-1962:s157",
+            "circular-36-2017",
+            "customs-act-1962:s17",
+            "customs-act-1962:s26A",
+            "customs-act-1962:s26"
+          ],
+          "recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 88.91
+        }
+      ]
+    },
+    {
+      "stage": "+ corrective agent",
+      "recall_at_5": null,
+      "mrr": null,
+      "hit_at_5": null,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "n_scored": null,
+      "per_question": []
+    }
+  ]
+}

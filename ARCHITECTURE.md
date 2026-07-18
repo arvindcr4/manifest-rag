@@ -36,16 +36,29 @@ flowchart TD
 
 ## Data flow: ingest
 
-1. **Loaders** normalise CBIC PDFs and HTML pages into `Document` objects with
-   instrument metadata (type, number, issue date, source URL). OCR fallback for
-   scanned pre-2010 circulars; low-confidence OCR quarantines the file.
-2. **Chunker** produces token-budgeted, overlapping chunks; each chunk carries a
+1. **Fetch (offline, outside the package).** Public PDFs are retrieved (India
+   Code for the Acts; Wayback snapshots of cbec.gov.in for pre-2019 circulars),
+   text-extracted, cleaned, and committed under `data/corpus/` with full
+   provenance in `sources.json`. Scanned PDFs whose OCR falls below the quality
+   bar are **quarantined** — recorded in the manifest as excluded, never
+   ingested.
+2. **Loaders** (`ingest/loaders.py`) turn corpus files into `Document`s.
+   Circulars load whole; Acts are split into one Document **per section**
+   (`customs-act-1962:s46`) by a lexical heading matcher filtered by
+   section-number *monotonicity* (statute sections strictly increase; footnotes,
+   TOC entries and quoted material restart numbering and are rejected).
+   Retrieval labels pin to sections — a whole-act Document would make recall@k
+   meaninglessly easy.
+3. **Chunker** produces token-budgeted, overlapping chunks; each chunk carries a
    contextual header ("title | type | date") so both retrievers see instrument
    provenance inside the indexed text.
-3. Chunks are indexed twice: **BM25** (lexical — exact identifiers like
-   "Notification No. 50/2017-Customs") and **dense** (embeddings — paraphrase).
-4. The corpus is a **versioned snapshot**; golden-set `relevant_doc_ids` pin to a
-   snapshot id so retrieval metrics are reproducible.
+4. Chunks are indexed twice: **BM25** (lexical — exact identifiers like
+   "Notification No. 50/2017-Customs") and **dense** (embeddings — paraphrase,
+   L2-normalised vectors in a numpy array; cosine search is a matrix-vector
+   product — no vector DB at this scale).
+5. The corpus is a **versioned snapshot** (`corpus-2026-07-19`); golden-set
+   `relevant_doc_ids` and `evidence` spans pin to it so retrieval metrics are
+   reproducible and every evidence quote is verifiable by test.
 
 ## Data flow: query
 
@@ -82,15 +95,17 @@ Rules of the loop:
 
 | Path | Responsibility | Status |
 |---|---|---|
+| `data/corpus/` | frozen corpus snapshot + `sources.json` provenance manifest | committed (`corpus-2026-07-19`) |
 | `src/manifest_rag/config.py` | pydantic-settings runtime config | implemented |
 | `src/manifest_rag/models.py` | Document / Chunk / RetrievedChunk domain models | implemented |
-| `src/manifest_rag/ingest/loaders.py` | PDF/HTML → Document | interface, pending |
+| `src/manifest_rag/ingest/loaders.py` | corpus text/HTML → per-section Documents | **implemented + tested** |
 | `src/manifest_rag/ingest/chunker.py` | token-aware chunking + contextual headers | implemented |
-| `src/manifest_rag/retrieval/bm25.py` | lexical retrieval (exact identifiers) | interface, pending |
-| `src/manifest_rag/retrieval/dense.py` | embedding retrieval | interface, pending |
+| `src/manifest_rag/retrieval/bm25.py` | lexical retrieval (exact identifiers) | **implemented + tested** |
+| `src/manifest_rag/retrieval/dense.py` | embedding retrieval (numpy cosine index) | **implemented + tested** |
 | `src/manifest_rag/retrieval/fusion.py` | reciprocal rank fusion | implemented |
-| `src/manifest_rag/retrieval/rerank.py` | cross-encoder rerank | interface, pending |
+| `src/manifest_rag/retrieval/rerank.py` | cross-encoder rerank | **implemented + tested** |
 | `src/manifest_rag/generation/grounded.py` | cite-or-refuse contract + generator | contract implemented; LLM call pending |
 | `src/manifest_rag/agent/corrective.py` | grade → rewrite escalation loop | routing implemented; grader/rewriter pending |
 | `src/manifest_rag/api.py` | FastAPI surface (`/query`, `/health`) | skeleton (`/query` returns 501) |
-| `eval/harness.py` | golden-set loader, metrics, ablation table | metrics implemented; stage runner pending |
+| `eval/harness.py` | golden set, metrics, stage runners, ablation table + README writer | **implemented; retrieval arms measured** (`eval/results/`) |
+| `eval/golden_set.v1.jsonl` | 27 labeled questions pinned to the snapshot, evidence-verified | committed |

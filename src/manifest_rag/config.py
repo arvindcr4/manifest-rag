@@ -17,9 +17,9 @@ class Settings(BaseSettings):
     chunk_max_tokens: int = 512
     chunk_overlap_tokens: int = 64
 
-    # Retrieval
-    embedding_model: str = "BAAI/bge-small-en-v1.5"
-    reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    # Retrieval (local models — see docs/DECISIONS.md D-007)
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     retrieval_top_k: int = 20
     rerank_top_k: int = 5
     rrf_k: int = 60

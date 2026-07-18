@@ -95,3 +95,45 @@ indexed content, and preserves the header/body split on the `Chunk` model.
 
 **Consequences.** Slight token overhead per chunk. Exact-quote extraction for
 citations uses the body alone, so headers never contaminate quoted spans.
+
+## D-007 — Local models over API embeddings for the retrieval stack (2026-07-19)
+
+**Context.** The retrieval ablation needs an embedding model and a cross-encoder.
+API embeddings (OpenAI, Voyage, Cohere) score higher on English retrieval
+benchmarks, but every harness run would then depend on a vendor, a key, network
+weather and a bill — and a number in the README that a reader cannot reproduce
+without an account is a weaker claim than a smaller number anyone can reproduce
+with `pip install`.
+
+**Decision.** `sentence-transformers/all-MiniLM-L6-v2` for embeddings and
+`cross-encoder/ms-marco-MiniLM-L-6-v2` for reranking, both run locally (~175 MB
+total, downloaded once). Embeddings live in a numpy array with cosine-by-matmul —
+no vector DB at 390 chunks. Models are injectable (`Encoder` / `PairScorer`
+callables), so tests run deterministic stand-ins and CI never downloads a model.
+
+**Consequences.** (+) Every ablation number is reproducible from a clean checkout
+at zero marginal cost, offline after first download. (+) Latency columns measure
+this machine, not a vendor's queue. (−) Absolute retrieval quality is below
+frontier API embeddings — acceptable because the ablation measures *deltas
+between arms* on a fixed model, and the model column is itself a future ablation
+axis. Swapping models is a config change (`MANIFEST_EMBEDDING_MODEL`) plus a
+re-run, and any such swap ships with its own harness row per the loop rules.
+
+## D-008 — Wayback Machine as the fetch path for pre-2019 circulars (2026-07-19)
+
+**Context.** CBEC-era circular PDFs (the `cbec.gov.in/htdocs-cbec/...` archive)
+no longer resolve after the CBIC site migration; the current site serves
+circulars through a JS portal that is hostile to reproducible fetching.
+
+**Decision.** Fetch circulars from Internet Archive Wayback snapshots of the
+original CBEC URLs, recording both the original URL and the exact snapshot URL in
+`data/corpus/sources.json`. Scanned PDFs whose OCR output fails a manual quality
+check are excluded and recorded in the manifest with the reason (38/2016 and
+17/2017 in the current snapshot) — an honest gap beats corrupted text, and no
+golden-set question may reference an excluded instrument.
+
+**Consequences.** (+) Anyone can re-fetch the exact bytes this corpus was built
+from. (+) The manifest keeps the paper trail from README table cell back to
+government-published PDF. (−) Coverage is bounded by what the Archive crawled;
+newer circulars will need the CBIC portal or taxinformation.cbic.gov.in and may
+force a different fetch path per year-range.
