@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/arvindcr4/manifest-rag/main/eval/golden_set.schema.json",
+  "title": "manifest-rag golden set example",
+  "description": "One hand-labeled evaluation example per JSONL line. Labels are source-first: written from the legal instrument, then the question is authored. No-answer traps deliberately test the refusal contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "question",
+    "question_type",
+    "expected_behavior",
+    "expected_answer",
+    "authoritative_source",
+    "relevant_doc_ids",
+    "tags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^gq-[0-9]{3}$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 12,
+      "description": "The user-facing question, as a trade-compliance analyst would ask it."
+    },
+    "question_type": {
+      "type": "string",
+      "enum": ["answerable", "no_answer"]
+    },
+    "expected_behavior": {
+      "type": "string",
+      "enum": ["answer", "refuse"]
+    },
+    "expected_answer": {
+      "type": ["string", "null"],
+      "description": "Reference answer written from the authoritative source; null for no-answer traps."
+    },
+    "authoritative_source": {
+      "type": ["string", "null"],
+      "description": "Legal instrument(s) grounding the label (Act section, notification, circular); null for traps."
+    },
+    "relevant_doc_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Corpus document ids that count as retrieval hits; populated when a corpus snapshot is frozen (empty in the seed)."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Labeling caveats, amendment-chain warnings, trap rationale."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "question_type": { "const": "answerable" } }
+      },
+      "then": {
+        "properties": {
+          "expected_behavior": { "const": "answer" },
+          "expected_answer": { "type": "string", "minLength": 20 },
+          "authoritative_source": { "type": "string", "minLength": 5 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "question_type": { "const": "no_answer" } }
+      },
+      "then": {
+        "properties": {
+          "expected_behavior": { "const": "refuse" },
+          "expected_answer": { "const": null },
+          "authoritative_source": { "const": null }
+        }
+      }
+    }
+  ]
+}
