@@ -8,6 +8,12 @@ before the pipeline, and no claim about retrieval or generation quality appears 
 this README unless the harness produced it.
 
 [![CI](https://github.com/arvindcr4/manifest-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/arvindcr4/manifest-rag/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20demo-HF%20Space-blue)](https://huggingface.co/spaces/arvindcr4/manifest-rag)
+
+**Live demo:** [huggingface.co/spaces/arvindcr4/manifest-rag](https://huggingface.co/spaces/arvindcr4/manifest-rag) —
+the measured hybrid+rerank retrieval arm over the committed corpus
+(retrieval-only; cite-or-refuse generation is the next milestone). Source in
+[`demo/`](demo/).
 
 ## The problem
 
